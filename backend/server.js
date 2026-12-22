@@ -14,6 +14,8 @@ import { parchaRouter } from './routes/parcha.js';
 import { statsRouter } from './routes/stats.js';
 import { paymentRouter, webhook, verify } from './routes/payments.js';
 import { Order } from './models.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const app = express();
 const http = createServer(app);
@@ -40,6 +42,12 @@ app.post('/api/payments/:token/verify', verify(io));
 app.use('/api/stats', statsRouter);
 app.use('/api/parcha', parchaRouter);
 app.use('/api', extraRouter);
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../frontend/dist');
+app.use(express.static(dist));
+app.use((req, res, next) => {
+  const api = /^\/(api|uploads|socket\.io)/.test(req.path);
+  return req.method === 'GET' && !api ? res.sendFile(path.join(dist, 'index.html')) : next();
+});
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: 'Something went wrong' });
