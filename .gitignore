@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and builds
+node_modules/
+dist/
+build/
+
+# uploads (stored on the server, not in Git)
+backend/uploads/
+
+# logs and caches
+*.log
+npm-debug.log*
+.vite/
+coverage/
+
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# downloads
+*.zip
